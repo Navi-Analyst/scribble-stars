@@ -6,9 +6,22 @@ A free, ad-free learning app for kids in **Kindergarten through Grade 3**: handw
 
 Made by **Navi-analyst**. I designed it for my daughter, and built it with help from Claude (Anthropic).
 
-Version 1.1 · December 2026
+Version 1.2 · December 2026
 
-## What's new in 1.1
+## What's new in 1.2
+
+- **Fairer stars:** an unfinished letter or picture gets no stars. The app says "Keep going!" and the missing part glows orange. Any finished try earns at least 1 star. 3 stars needs the whole letter, neat on the line, started at the yellow dot and written in the right direction. Scribbling earns at most 1 star.
+- **Checking fits the activity and grade:** Draw is checked most gently, then cursive, and print letters most strictly in grades 2–3. Kindergarten and "No help" are checked more gently.
+- **Start arrow:** each letter shows one small arrow next to the yellow dot pointing the way to go.
+- **Cleaner photo outlines:** one clean line instead of double edges, and drawings or coloring pages use their own lines. Your own photos are free practice, with no stars.
+- **Touch fixes:**
+  - Swiping on the empty space of the Draw pad scrolls the page.
+  - A resting palm or a thumb holding the tablet no longer blocks or takes over a stroke.
+  - Long-pressing no longer selects button text.
+  - Fast double taps no longer zoom on iPad.
+- **Removed:** the microphone option in "Read & say". A grown-up awards the star.
+
+## Earlier: 1.1
 
 - **Writing pads fit the screen** in portrait and landscape, and line up when the device rotates.
 - **Scroll without scribbling:** swiping on the empty part of a writing pad scrolls the page. Only touches near the letter or picture draw.
@@ -28,11 +41,11 @@ A grown-up picks the grade (K, 1, 2 or 3) in Settings. The grade changes the act
 
 ## Features
 
-- **Tracing:** the app shows how each letter is formed, the child traces it, and it scores 1–3 stars. It checks that the child starts at the right place. "No help" hides the guide.
+- **Tracing:** the app shows how each letter is formed, with a yellow start dot and an arrow. The child traces it and earns 1–3 stars for a finished letter. Stars depend on how neat the letter is, where it starts and which direction it is written in. Unfinished tries get "Keep going!" with the missing part highlighted. "No help" hides the guide.
 - **Adaptive math:** each topic moves up a level after 5 right answers in a row on the first try, and down after repeated misses. A right answer after a wrong guess earns no star.
 - **Reading support:** problems, hints and words are read aloud by the device's own voice. "Read & say" lets a grown-up award a star.
-- **Draw:** 36 pictures in groups, plus turning your own photo into outlines to trace. Pictures, guide lines and scoring get harder with the grade.
-- **For parents:** a grown-up lock (press and hold for 2 seconds) protects settings. Settings include finger or stylus mode (palm rejection with active pens), a warm "Cozy screen", eye-break reminders, and moving progress between devices with a progress code.
+- **Draw:** 36 pictures in groups, plus turning your own photo into outlines to trace as free practice. Pictures, guide lines and scoring get harder with the grade.
+- **For parents:** a grown-up lock (press and hold for 2 seconds) protects settings. Settings include finger or stylus mode (palm rejection with active pens, plus resting-palm handling for fingers), a warm "Cozy screen", eye-break reminders, and moving progress between devices with a progress code.
 
 ## Privacy
 

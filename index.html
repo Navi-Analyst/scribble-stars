@@ -98,7 +98,6 @@ details ul{padding-left:20px;margin:8px 0}
 .ch.word{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:clamp(22px,6vw,30px)}
 .row.center{justify-content:center}
 .card .btn.go{border-color:var(--blue)}
-.say.on{background:var(--red)}
 .grown{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;border-top:2px dashed var(--edge);margin-top:14px;padding-top:14px;font-size:15px;color:var(--soft)}
 textarea{width:100%;font:13px/1.4 ui-monospace,monospace;min-height:64px;border-radius:10px;border:2px solid var(--edge);background:var(--paper);color:var(--ink);padding:8px;margin-top:10px}
 #pmsg{font-size:14px;color:var(--soft)}
@@ -301,6 +300,18 @@ html.g3 .prob{font-size:clamp(34px,9vw,54px)}
 .vrow select{flex:1;min-width:0;max-width:260px;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--edge);background:var(--fill);color:var(--ink);padding:0 8px}
 .vrow .btn{min-height:44px;padding:8px 14px}
 @media (orientation:landscape) and (max-height:620px){header{padding-top:6px;padding-bottom:6px}.logo{width:34px;height:34px}.wordmark{height:32px}nav{margin-top:6px}nav button{min-height:38px}main{padding-top:10px}}
+/* ---- v1.2: touch fixes ---- */
+html{touch-action:manipulation}
+button,.lt,.smp,.cat,.ch,.say,.sw2,nav,header,.tools,.pad,.picbox,.big,.prob,.msg,.cheer,.gchip,label.smp{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button,.lt,.smp,.cat,.ch,.sw2,.gchip{touch-action:manipulation}
+textarea,select{-webkit-user-select:text;user-select:text}
+.miss{fill:none;stroke:#ff9500;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:0;pointer-events:none}
+.miss.on{animation:missPulse .9s ease-in-out 3}
+@keyframes missPulse{0%,100%{opacity:0}50%{opacity:.85}}
+.sarrow{fill:none;stroke:#c98a00;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#dm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+#dm.on{animation:missPulse .9s ease-in-out 3}
+@media(prefers-reduced-motion:reduce){.miss.on,#dm.on{animation:none;opacity:.8}}
 </style>
 </head>
 <body>
@@ -345,22 +356,22 @@ html.g3 .prob{font-size:clamp(34px,9vw,54px)}
   <div class="msg" id="dmsg" aria-live="polite"></div>
   <div class="row tools"><button class="btn" id="dmode"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-3 3.5M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1"/></svg><span>No help</span></button><button class="btn" id="dundo"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span></button><button class="btn" id="dclear"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Clear</span></button><button class="btn go" id="ddone"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Done</span></button></div>
   <div class="row colors" id="dcolors" aria-label="Crayon colors"></div>
-  <div class="pad" id="dpad"><canvas id="dg"></canvas><canvas id="di" aria-label="Drawing pad"></canvas></div>
+  <div class="pad" id="dpad"><canvas id="dg"></canvas><canvas id="dm" aria-hidden="true"></canvas><canvas id="di" aria-label="Drawing pad"></canvas></div>
   <p class="tip">Tap “My picture” to use a photo. Best photos have one big thing on a plain background, like a toy, a pet or a coloring page.</p>
 </section>
 <details><summary>For grown-ups</summary>
 <ul>
-<li><b>Cursive:</b> the red pen shows how each letter is formed. Your child traces it, then taps Done for 1–3 stars. “Try without help” hides the path so she writes from memory.</li>
+<li><b>Cursive:</b> the red pen shows how each letter is formed. Your child traces it, then taps Done. Stars are only given for a finished letter: if part is missing, the app says “Keep going!” and the missing part glows orange. Any finished try gets at least 1 star; 3 stars needs the whole letter, neat on the line, started at the yellow dot and written in the right direction. Scribbling earns at most 1 star. Checking is gentler for K and stricter for print letters in grades 2–3. “No help” hides the path so she writes from memory, and is checked a little more gently.</li>
 <li><b>Math:</b> pick a topic. Grade 1: Add and Subtract (levels 1–2), Missing number, Make 10, Compare, Skip count by 10s and 5s. Grade 2: two-digit Add and Subtract (levels 3–4), Tens &amp; ones up to hundreds, Skip count by 2s and 100s, and Groups, which leads into multiplication. Each topic gets harder after 4 right in a row and easier after 2 misses. “Read it to me” reads the problem aloud.</li>
-<li><b>Words:</b> pick English or Español and a category. “Listen &amp; tap” reads a word aloud and she taps it. In “Read &amp; say” she reads the word out loud. You tap the star when she gets it right, or she can use the microphone where it's available. Reading without tapping “Hear it” earns 2 stars, with help 1. Words she misses come back more often.</li>
+<li><b>Words:</b> pick English or Español and a category. “Listen &amp; tap” reads a word aloud and she taps it. In “Read &amp; say” she reads the word out loud. You tap the star when she gets it right. Reading without tapping “Hear it” earns 2 stars, with help 1. Words she misses come back more often.</li>
 <li>The voice is the device's own, so Spanish needs a Spanish voice installed on the tablet.</li>
-<li><b>Draw:</b> trace 36 built-in pictures (shapes, animals, nature, things, and detailed ones for grades 2–3). Pictures, guide thickness and scoring follow the grade: K gets simple pictures, thick lines and gentle scoring; Grade 3 gets detailed pictures, thin faint lines and stricter scoring or turn your own photo into outlines (Simple, Medium or Detailed). The photo is processed on the device. It is never uploaded or saved.</li>
+<li><b>Draw:</b> trace 36 built-in pictures (shapes, animals, nature, things, and detailed ones for grades 2–3). Pictures, guide thickness and scoring follow the grade: K gets simple pictures, thick lines and gentle scoring; Grade 3 gets detailed pictures, thin faint lines and stricter scoring. Drawing is checked more gently than letters, and unfinished pictures get “Keep going!” instead of stars. You can also turn your own photo into outlines (Simple, Medium or Detailed) for free practice with no stars. The photo is processed on the device. It is never uploaded or saved.</li>
 <li><b>Grown-up lock:</b> the gear and this section open only after pressing and holding a button for 2 seconds.</li>
 <li><b>Two kinds of stars:</b> gold stars are “on my own” (writing or drawing without the guide, reading without tapping Hear it, right on the first try). Blue stars are “with help” (tracing the guide, after hearing the word, right on a second try). Stars you already had before this change count as “with help”.</li>
 <li><b>Grade (in Settings, or tap the orange grade badge):</b> K, 1, 2 or 3. It changes the letters (print abc, ABC, 123 and print words first for K–1 like schools do, with Cursive one tap away; print and cursive words for grade 2; cursive words for grade 3), the math topics and levels, the sight words, sentences, and adds “Spell it” for grades 2–3.</li>
 <li><b>Settings (gear, top right):</b> English and Spanish voice choice, Finger or Stylus writing, Cozy screen (a warm, softer tint for the app only), and a break reminder that pauses play for 20 seconds of eye rest after 10, 15 or 20 minutes of practice.</li>
 <li><b>Privacy:</b> the app works offline and sends no data anywhere. There are no accounts, ads or tracking. Only opening it the first time, and checking for updates, contacts the website it is hosted on.</li>
-<li><b>Version 1.1</b> (December 2026). Updates install on their own when the app is reopened online.</li>
+<li><b>Version 1.2</b> (December 2026): fairer stars, a start arrow on each letter, cleaner photo outlines, and touch fixes (scrolling next to the pad, a resting palm, long-press and double-tap zoom). The microphone option was removed. Updates install on their own when the app is reopened online.</li>
 <li>Progress is saved in this browser on this device only. Nothing is sent anywhere, and there are no ads or sign-ups.</li>
 </ul>
 <p><b>Move progress to another device</b><br>Tap Copy, send the code to yourself (text or email), then paste it on the other device and tap Load.</p>
@@ -368,7 +379,7 @@ html.g3 .prob{font-size:clamp(34px,9vw,54px)}
 <textarea id="code" aria-label="Progress code" placeholder="Paste a progress code here, then tap Load code"></textarea>
 <div class="row" style="margin-top:10px"><button class="btn" id="gchange">Grade: <b id="ggrade">1st</b> · change</button><button class="btn" id="tsound">Test sound</button><button class="btn" id="upd">Check for updates</button><button class="btn" id="reset">Reset progress</button><span id="pmsg" aria-live="polite"></span></div>
 </details>
-<footer class="credit"><span class="offl">Works offline · Sends no data</span><br>Scribble Stars v1.1 · Made by <a href="https://github.com/Navi-analyst/scribble-stars">Navi-analyst</a> · MIT License</footer>
+<footer class="credit"><span class="offl">Works offline · Sends no data</span><br>Scribble Stars v1.2 · Made by <a href="https://github.com/Navi-analyst/scribble-stars">Navi-analyst</a> · MIT License</footer>
 </main>
 <div class="cheer" id="cheer" aria-hidden="true"></div>
 <div class="snd" id="snd" role="status" hidden></div>
@@ -379,7 +390,6 @@ html.g3 .prob{font-size:clamp(34px,9vw,54px)}
  <div class="item vitem"><label for="ven">English voice</label><div class="vrow"><select id="ven"></select><button class="btn" data-try="en">Try</button></div></div>
  <div class="item vitem"><label for="ves">Spanish voice</label><div class="vrow"><select id="ves"></select><button class="btn" data-try="es">Try</button></div></div>
  <div class="item"><span>Writing with</span><div class="mini" id="stool"><button data-tool="finger">Finger</button><button data-tool="pen">Stylus</button></div></div>
- <div class="item"><label for="tmic">Microphone check<small>Only inside Claude. Speech is sent to Claude to check the word.</small></label><input type="checkbox" class="tog" id="tmic"></div>
  <div class="item"><label for="tcozy">Cozy screen<small>Warmer, softer colors</small></label><input type="checkbox" class="tog" id="tcozy"></div>
  <div class="item"><span>Break reminder<small>Rest eyes after playing</small></span><div class="mini" id="sbrk"><button data-brk="0">Off</button><button data-brk="10">10m</button><button data-brk="15">15m</button><button data-brk="20">20m</button></div></div>
 </div>
@@ -502,17 +512,27 @@ function letterBar(){
 $("lsets").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(b){S.lset=b.dataset.s;cur=setKeys(S.lset)[0];save();letterBar();drawLetter();speak(sayLt(cur))}});
 $("letters").addEventListener("click",e=>{const b=e.target.closest(".lt");if(b){cur=b.dataset.k;letterBar();drawLetter();speak(sayLt(cur));b.scrollIntoView({inline:"center",block:"nearest"})}});
 function drawLetter(){
+  live=null;rival=null;
   fixLset();const [w,d,extra]=ltItem(S.lset,cur),VW=Math.max(160,w+40),off=(VW-w)/2,m0=d.match(/^M\s*(-?[\d.]+)[ ,](-?[\d.]+)/)||[0,8,150];
   strokes=[];cv.setAttribute("viewBox",`0 0 ${VW} 240`);
   cv.innerHTML=`<line x1="0" x2="${VW}" y1="30" y2="30" stroke="var(--edge)" stroke-width="1.2" stroke-dasharray="4 4"/>
   <line x1="0" x2="${VW}" y1="90" y2="90" stroke="var(--red)" stroke-width="1.2" stroke-dasharray="5 5" opacity=".7"/>
   <line x1="0" x2="${VW}" y1="150" y2="150" stroke="var(--line)" stroke-width="2"/>
   <line x1="0" x2="${VW}" y1="210" y2="210" stroke="var(--edge)" stroke-width="1.2" stroke-dasharray="4 4"/>
-  <g transform="translate(${off},0)"><path id="guide" class="guide${hide?' hid':''}" d="${d}"/>${extra&&!hide?`<path class="deco" d="${extra}"/>`:""}
+  <g transform="translate(${off},0)"><path id="guide" class="guide${hide?' hid':''}" d="${d}"/><path id="miss" class="miss" d=""/>${extra&&!hide?`<path class="deco" d="${extra}"/>`:""}
   <path id="anim" class="anim" d="${d}" style="opacity:0"/>${extra?`<path class="anim" d="${extra}" id="anim2" style="opacity:0"/>`:""}
-  <circle cx="${m0[1]}" cy="${m0[2]}" r="${(7*Math.max(1,VW/160)).toFixed(1)}" fill="var(--yel)" stroke="#c98a00" stroke-width="1.5"/></g>
+  <circle cx="${m0[1]}" cy="${m0[2]}" r="${(7*Math.max(1,VW/160)).toFixed(1)}" fill="var(--yel)" stroke="#c98a00" stroke-width="1.5"/><path id="sarrow" class="sarrow" d=""/></g>
   <g id="ink" transform="translate(${off},0)"></g>`;
+  startArrow(+(7*Math.max(1,VW/160)).toFixed(1));
   $("wmsg").textContent=hide?`Write “${cur}” on your own. Start at the yellow dot.`:`Trace “${cur}”. Start at the yellow dot.`;
+}
+/* one small arrow next to the start dot, pointing the way the first stroke goes */
+function startArrow(r){
+  const g=$("guide"),a=$("sarrow");if(!g||!a)return;let len=0;try{len=g.getTotalLength()}catch(e){}if(!len)return;
+  const p0=g.getPointAtLength(0),p1=g.getPointAtLength(Math.min(len,Math.max(8,r*1.6)));let dx=p1.x-p0.x,dy=p1.y-p0.y;const n=Math.hypot(dx,dy)||1;dx/=n;dy/=n;
+  const off=r+8,nx=-dy,ny=dx,side=(p0.y+ny*off>232||p0.y+ny*off<8||p0.x+nx*off<3)?-1:1,cx=p0.x+nx*off*side,cy=p0.y+ny*off*side,L=r*1.3,H=r*.7;
+  const f=v=>v.toFixed(1),tail=[cx-dx*L,cy-dy*L],tip=[cx+dx*L,cy+dy*L],h1=[tip[0]-dx*H+nx*H*.8,tip[1]-dy*H+ny*H*.8],h2=[tip[0]-dx*H-nx*H*.8,tip[1]-dy*H-ny*H*.8];
+  a.setAttribute("d",`M${f(tail[0])} ${f(tail[1])} L${f(tip[0])} ${f(tip[1])} M${f(h1[0])} ${f(h1[1])} L${f(tip[0])} ${f(tip[1])} L${f(h2[0])} ${f(h2[1])}`);
 }
 function watch(){
   const a=$("anim"),a2=$("anim2"),len=a.getTotalLength();
@@ -524,33 +544,65 @@ function watch(){
   speak(sayLt(cur));
 }
 function toPt(e){const p=cv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform($("ink").getScreenCTM().inverse())}
-cv.addEventListener("pointerdown",e=>{if(!okPointer(e)||live||(e.pointerType==="touch"&&!inZone(e,"w")))return;e.preventDefault();cv.setPointerCapture(e.pointerId);const p=toPt(e);live={id:e.pointerId,pts:[p],el:document.createElementNS("http://www.w3.org/2000/svg","polyline")};live.el.setAttribute("class","ink");$("ink").appendChild(live.el);strokes.push(live.pts);upd()});
-cv.addEventListener("pointermove",e=>{if(!live||e.pointerId!==live.id)return;let ch=false;for(const ev of evs(e)){const p=toPt(ev),q=live.pts[live.pts.length-1];if(Math.hypot(p.x-q.x,p.y-q.y)>(S.tool==="pen"?.6:1.2)){live.pts.push(p);ch=true}}if(ch)upd()});
-const end=e=>{if(live&&e.pointerId===live.id)live=null};
-cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
-function upd(){live.el.setAttribute("points",live.pts.map(p=>p.x.toFixed(1)+","+p.y.toFixed(1)).join(" "))}
+/* a big contact (palm or side of hand) never starts a stroke */
+/* a big contact (palm or side of hand) never starts a stroke */
+const isPalm=e=>e.pointerType==="touch"&&(e.width>100||e.height>100);
+/* two still touches (resting palm + finger, or finger + holding thumb): both are kept until one moves; the one that moves wins */
+let rival=null;
+const dropW=t=>{const i=strokes.indexOf(t.pts);if(i>=0)strokes.splice(i,1);t.el.remove();try{cv.releasePointerCapture(t.id)}catch(err){}};
+function mkW(e){e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(err){}const ms=$("miss");if(ms)ms.classList.remove("on");const t={id:e.pointerId,type:e.pointerType,moved:0,pts:[toPt(e)],el:document.createElementNS("http://www.w3.org/2000/svg","polyline")};t.el.setAttribute("class","ink");$("ink").appendChild(t.el);strokes.push(t.pts);upd(t);return t}
+cv.addEventListener("pointerdown",e=>{if(!okPointer(e)||(e.pointerType==="touch"&&(!inZone(e,"w")||isPalm(e))))return;
+  if(live){if(e.pointerType!=="touch"||live.type!=="touch"||live.moved>8||rival)return;rival=mkW(e);return}
+  live=mkW(e)});
+cv.addEventListener("pointermove",e=>{const t=live&&e.pointerId===live.id?live:rival&&e.pointerId===rival.id?rival:null;if(!t)return;let ch=false;for(const ev of evs(e)){const p=toPt(ev),q=t.pts[t.pts.length-1];const dd=Math.hypot(p.x-q.x,p.y-q.y);if(dd>(S.tool==="pen"?.6:1.2)){t.moved+=dd;t.pts.push(p);ch=true}}if(ch)upd(t);
+  if(rival&&t.moved>8){const o=t===live?rival:live;if(o.moved<=8){dropW(o);live=t;rival=null}}});
+const end=e=>{if(rival&&e.pointerId===rival.id){if(rival.moved<=8)dropW(rival);rival=null;return}
+  if(live&&e.pointerId===live.id){if(rival){if(live.moved<=8)dropW(live);live=rival;rival=null}else live=null}};
+["pointerup","pointercancel","lostpointercapture"].forEach(t=>cv.addEventListener(t,end));
+function upd(t){t=t||live;if(t)t.el.setAttribute("points",t.pts.map(p=>p.x.toFixed(1)+","+p.y.toFixed(1)).join(" "))}
+const PRINTSETS=["pl","pu","num","pw"];
+const densify=st=>{const o=[];for(let i=0;i<st.length;i++){o.push(st[i]);if(i){const a=st[i-1],b=st[i],n=Math.floor(Math.hypot(b.x-a.x,b.y-a.y)/3);for(let k=1;k<n;k++)o.push({x:a.x+(b.x-a.x)*k/n,y:a.y+(b.y-a.y)*k/n})}}return o};
+const samplePath=(el,N)=>{const len=el.getTotalLength(),o=[];for(let i=0;i<=N;i++)o.push(el.getPointAtLength(len*i/N));return o};
+function pulseMissing(G,cov,step){
+  let d="",prev=-9;G.forEach((q,i)=>{if(cov[i])return;const join=prev===i-1&&Math.hypot(q.x-G[i-1].x,q.y-G[i-1].y)<step*3;d+=join?` L${q.x.toFixed(1)} ${q.y.toFixed(1)}`:` M${q.x.toFixed(1)} ${q.y.toFixed(1)} L${(q.x+.1).toFixed(1)} ${q.y.toFixed(1)}`;prev=i});
+  const m=$("miss");if(!m)return;m.setAttribute("d",d.trim());m.classList.remove("on");void m.getBoundingClientRect();m.classList.add("on");
+}
 function check(){
-  const pts=[];strokes.forEach(s=>{for(let i=0;i<s.length;i++){pts.push(s[i]);if(i){const a=s[i-1],b=s[i],n=Math.floor(Math.hypot(b.x-a.x,b.y-a.y)/3);for(let k=1;k<n;k++)pts.push({x:a.x+(b.x-a.x)*k/n,y:a.y+(b.y-a.y)*k/n})}}});
+  const dense=strokes.map(densify),pts=dense.flat();
   const wsay=t=>{$("wmsg").textContent=t;speak(t)};
   if(pts.length<12){wsay("Trace the letter first, then tap Done!");return}
-  const g=$("guide"),len=g.getTotalLength(),G=[];
-  for(let i=0;i<=140;i++)G.push(g.getPointAtLength(len*i/140));
-  const near=(p,arr,t)=>arr.some(q=>(p.x-q.x)**2+(p.y-q.y)**2<t*t);
-  const f0=strokes[0][0],d0=Math.hypot(f0.x-G[0].x,f0.y-G[0].y);
-  if(d0>26){wsay("Start at the yellow dot, then follow the path!");return}
-  const pn=S.tool==="pen",cov=G.filter(q=>near(q,pts,pn?11:15)).length/G.length;
-  const acc=pts.filter(p=>near(p,G,pn?14:19)).length/pts.length;
-  const sc=Math.min(cov,acc),th=S.grade===0?[.75,.6,.4]:[.85,.7,.5],stars=sc>=th[0]?3:sc>=th[1]?2:sc>=th[2]?1:0;
-  if(!stars){wsay(cov<acc?"Good start! Keep going to the end of the path.":"Try to stay inside the light path. You can do it!");return}
+  const g=$("guide"),len=g.getTotalLength(),N=200,step=len/N,G=samplePath(g,N);
+  const ex=$("anim2"),GX=ex?G.concat(samplePath(ex,40)):G,exLen=ex?ex.getTotalLength():0;
+  /* how close is "on the line": gentler for K and for writing without help, stricter for print in grades 2-3 and for a stylus */
+  let f=[1.25,1.1,1,.92][S.grade];if(PRINTSETS.includes(S.lset)&&S.grade>=2)f*=.88;if(S.tool==="pen")f*=.78;if(hide)f*=1.3;
+  const rc=15*f,ra=16*f,r3=10*f,near=(p,q,t)=>(p.x-q.x)**2+(p.y-q.y)**2<t*t,nearAny=(p,arr,t)=>arr.some(q=>near(p,q,t));
+  const f0=(strokes.find(t=>t.length>2)||strokes[0])[0],d0=Math.hypot(f0.x-G[0].x,f0.y-G[0].y);
+  if(d0>26*Math.max(1,f)){wsay("Start at the yellow dot, then follow the path!");return}
+  /* 1. finished? every part of the path, including the end, must be covered */
+  const covd=G.map(q=>nearAny(q,pts,rc)),cov=covd.filter(Boolean).length/G.length;
+  const tail=covd.slice(-Math.max(4,Math.round(N*.06))),endOK=tail.filter(Boolean).length/tail.length>=.5;
+  if(cov<(S.grade===0?.75:.8)||!endOK){pulseMissing(G,covd,step);wsay("Keep going! Finish the orange part.");return}
+  /* 2. neat? share of the child's ink that sits on the path */
+  const acc=pts.filter(p=>nearAny(p,GX,ra)).length/pts.length,acc3=pts.filter(p=>nearAny(p,GX,r3)).length/pts.length;
+  /* 3. right start and direction: follow the path in order and see how far we get */
+  let k=0;const Wn=Math.max(4,Math.round(28/step));for(const p of pts){for(let j=Math.min(N,k+Wn);j>=k;j--){if(near(p,G[j],rc)){k=j;break}}}
+  const dirOK=k>=N*.9,startOK=d0<=14*f;
+  /* 4. scribble cap: far more ink than the letter needs */
+  let ink=0;dense.forEach(st=>{for(let i=1;i<st.length;i++)ink+=Math.hypot(st[i].x-st[i-1].x,st[i].y-st[i-1].y)});
+  const scribble=ink>2.4*(len+exLen);
+  const t3=[.8,.85,.88,.9][S.grade],t2=[.55,.65,.7,.72][S.grade];
+  let stars=acc3>=t3?3:acc>=t2?2:1,why="";
+  if(stars===3&&!(cov>=.93&&startOK&&dirOK)){stars=2;why=dirOK?"Start right on the yellow dot for 3 stars.":"Follow the arrow and write it in order for 3 stars."}
+  if(scribble){stars=1;why="Slow down and follow the line for more stars."}
   S.bestSelf=S.bestSelf||{};const bag=hide?S.bestSelf:S.best,bk=bkey(cur),prev=bag[bk]||0;
   if(stars>prev){bag[bk]=stars;addStars(stars-prev,hide)}
   cheer(["","Nice try!","Great job!","Perfect!"][stars]+" "+"★".repeat(stars),!hide);
-  $("wmsg").textContent=stars===3?(hide?"Wow, all by yourself!":"Now try it without help!"):"Tap Clear to try for more stars.";
+  $("wmsg").textContent=stars===3?(hide?"Wow, all by yourself!":"Now try it without help!"):(why||"Stay on the line for more stars. Tap Clear to try again.");
   speak(["","Nice try!","Great job!","Perfect!"][stars]);
   letterBar();
 }
 $("watch").onclick=watch;
-$("clear").onclick=()=>{if(strokes.length){const bk=$("ink").innerHTML,bs=strokes.slice();undoToast(()=>{strokes=bs;$("ink").innerHTML=bk})}strokes=[];$("ink").innerHTML="";$("wmsg").textContent=hide?`Write “${cur}” on your own.`:`Trace “${cur}”. Start at the yellow dot.`};
+$("clear").onclick=()=>{if(strokes.length){const bk=$("ink").innerHTML,bs=strokes.slice();const ck=cur+"|"+S.lset+"|"+hide;undoToast(()=>{if(ck!==cur+"|"+S.lset+"|"+hide)return;live=null;rival=null;strokes=bs;$("ink").innerHTML=bk})}strokes=[];live=null;rival=null;$("ink").innerHTML="";{const ms=$("miss");if(ms)ms.classList.remove("on")}$("wmsg").textContent=hide?`Write “${cur}” on your own.`:`Trace “${cur}”. Start at the yellow dot.`};
 $("mode").onclick=()=>{hide=!hide;$("mode").innerHTML=hide?'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Help</span>':'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-3 3.5M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1"/></svg><span>No help</span>';drawLetter()};
 $("check").onclick=check;
 
@@ -757,7 +809,6 @@ function segs(){
   $("cats").innerHTML=CATS.filter(c=>av.includes(c.id)).map(c=>`<button class="cat" data-c="${c.id}" aria-pressed="${c.id===S.cat}">${c.n[isEs()?1:0]}</button>`).join("");
 }
 const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-const micSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 function newWord(){
   const items=itemsFor(catOf());
   if(items.length<3){$("wcard").innerHTML=`<p class="msg">${T("Not enough words here yet.","Todavía no hay suficientes palabras.")}</p>`;return}
@@ -784,12 +835,11 @@ function newWord(){
     <div class="cap" id="cap"></div><div class="msg" id="wdmsg" aria-live="polite"></div>${note}`;
     speakL(sayText(t));
   }else{
-    const canMic=dict&&!micOff&&S.mic&&!t.abc;
     const isSent=/\s/.test(t[lang()]||"")&&!t.abc;
     $("wcard").innerHTML=`<div class="picbox${isSent?" empty":""}" id="pb">${isSent?"":'<span class="veil">?</span>'}</div>
     <div class="big${shown(t).length>12?" sent":""}">${esc(shown(t))}</div>
-    <div class="row center">${canMic?`<button class="say" id="mic">${micSvg}<span>${T("I'll say it","Lo digo yo")}</span></button>`:""}<button class="btn" id="say">${spk.replace('<svg','<svg width="22" height="22"')} ${T("Hear it","Escuchar")}</button></div>
-    <div class="msg" id="wdmsg" aria-live="polite">${isSent?(canMic?T("Read the sentence out loud!","¡Lee la oración en voz alta!"):T("Read the sentence out loud to a grown-up!","¡Lee la oración en voz alta a un adulto!")):(canMic?T("Read the word out loud!","¡Lee la palabra en voz alta!"):T("Read the word out loud to a grown-up!","¡Lee la palabra en voz alta a un adulto!"))}</div>
+    <div class="row center"><button class="btn" id="say">${spk.replace('<svg','<svg width="22" height="22"')} ${T("Hear it","Escuchar")}</button></div>
+    <div class="msg" id="wdmsg" aria-live="polite">${isSent?T("Read the sentence out loud to a grown-up!","¡Lee la oración en voz alta a un adulto!"):T("Read the word out loud to a grown-up!","¡Lee la palabra en voz alta a un adulto!")}</div>
     <div class="cap" id="cap"></div>
     <div class="grown"><span>${T("Grown-up:","Adulto:")}</span><button class="btn go" id="gyes">${T("Said it ★","¡Lo dijo! ★")}</button><button class="btn" id="gno">${T("Not yet","Todavía no")}</button></div>${note}`;
   }
@@ -806,7 +856,6 @@ $("wcard").addEventListener("click",e=>{
   if(b.id==="say"){W.help=true;speakL(sayText(W.t));return}
   if(b.id==="gyes"){readWin();return}
   if(b.id==="gno"){if(W.done)return;W.help=true;const k=wkey(W.t);S.wscore[k]=Math.max(-3,(S.wscore[k]||0)-1);save();$("wdmsg").textContent=T("Let's say it together:","Digámosla juntos:")+" "+shown(W.t);speakL(sayText(W.t));return}
-  if(b.id==="mic"){micClick(b);return}
   if(b.classList.contains("sp")){
     if(W.done||b.classList.contains("ok"))return;const o=W.sopts[+b.dataset.k],w=W.t[lang()],k=wkey(W.t);
     if(o===w){W.done=true;b.classList.add("ok");if(!W.tried){S.wscore[k]=(S.wscore[k]||0)+1;addStars(1,true)}save();$("wdmsg").textContent=T("Yes! ","¡Sí! ")+w;speakL(T("Yes! ","¡Sí! ")+w);setTimeout(newWord,1800)}
@@ -832,29 +881,7 @@ $("wmodes").addEventListener("click",e=>{const b=e.target.closest("button");if(b
 $("cats").addEventListener("click",e=>{const b=e.target.closest(".cat");if(b){S.cat=b.dataset.c;save();segs();newWord()}});
 tabs.forEach(b=>b.addEventListener("click",()=>{if(b.dataset.t==="words"&&!W)newWord()}));
 
-/* microphone (only where Claude dictation is offered) */
-let dict=null,micOff=false,listening=false,heard="",micTimer=0;
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").trim();
-function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
-function finishListen(){
-  clearTimeout(micTimer);const m=$("mic");if(m){m.classList.remove("on");m.lastChild.textContent=T("I'll say it","Lo digo yo")}
-  if(!W||W.done)return;
-  const target=norm(W.t[lang()]),got=norm(heard),words=got.split(/\s+/);
-  const ok=got&&(got.includes(target)||words.some(w=>(target.length>3&&lev(w,target)<=1)||(W.t.num&&w===String(W.t.num))));
-  if(ok)readWin();else $("wdmsg").textContent=got?T(`I heard “${heard.trim()}”. Try again, or a grown-up can tap the star.`,`Oí “${heard.trim()}”. Intenta otra vez.`):T("I didn't hear anything. Try again!","No oí nada. ¡Intenta otra vez!");
-}
-function micClick(b){
-  if(listening){dict.stop().catch(()=>{});return}
-  heard="";listening=true;b.classList.add("on");b.lastChild.textContent=T("Listening… tap to stop","Escuchando…");
-  dict.start().catch(err=>{listening=false;b.classList.remove("on");if(String(err&&(err.code||err.message||err)).includes("not_granted")){micOff=true}
-    $("wdmsg").textContent=T("The microphone isn't available. A grown-up can tap the star instead.","El micrófono no está disponible.");b.remove()});
-  micTimer=setTimeout(()=>{if(listening)dict.stop().catch(()=>{})},5000);
-}
-(async()=>{try{if(window.claude&&window.claude.use){const d=await window.claude.use("dictation");if(d){dict=d;
-  d.onPartial(({text})=>{if(listening&&$("wdmsg"))$("wdmsg").textContent="… "+text});
-  d.onFinal(({text})=>{heard+=" "+text});
-  d.onState(({state})=>{if(state==="idle"&&listening){listening=false;finishListen()}});
-  if(W&&S.wmode==="read"&&!W.done&&!W.t.abc)newWord()}}}catch(e){}})();
+delete S.mic;
 segs();
 
 /* progress code */
@@ -875,7 +902,7 @@ function dFix(){if(!dGroups().includes(S.dgrp))S.dgrp=dGroups()[0]}
 const DC=["#1d2433","#e5484d","#2f6fde","#f59f00","#2f9e44","#ae3ec9"];
 S.dbest=S.dbest||{};S.dbestSelf=S.dbestSelf||{};
 let D={key:null,gw:0,gh:0,G:null,gc:null,strokes:[],hide:false,color:DC[0],best:0,gray:null,detail:1,rect:null},dlive=null;
-const dg=$("dg"),di=$("di"),dpad=$("dpad");
+const dg=$("dg"),di=$("di"),dm=$("dm"),dpad=$("dpad");
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
 function dsamples(){
   S.dgrp=S.dgrp||"shapes";dFix();
@@ -888,12 +915,17 @@ function makeGuideCanvas(){
   const c=document.createElement("canvas");c.width=D.gw;c.height=D.gh;const x=c.getContext("2d"),im=x.createImageData(D.gw,D.gh),col=isDark()?[78,104,160]:[176,198,240],al=S.grade===3?150:255;
   for(let i=0;i<D.G.length;i++)if(D.G[i]){im.data[i*4]=col[0];im.data[i*4+1]=col[1];im.data[i*4+2]=col[2];im.data[i*4+3]=al}
   x.putImageData(im,0,0);D.gc=c;
+  if(Math.max(D.gw,D.gh)<400){/* photo masks are small: upscale smoothly, then re-threshold so lines look clean instead of blocky */
+    const k=Math.ceil(720/Math.max(D.gw,D.gh)),B=document.createElement("canvas");B.width=D.gw*k;B.height=D.gh*k;const bx=B.getContext("2d");bx.imageSmoothingEnabled=true;bx.imageSmoothingQuality="high";bx.drawImage(c,0,0,B.width,B.height);
+    const bi=bx.getImageData(0,0,B.width,B.height),bd=bi.data;for(let i=0;i<bd.length;i+=4){const on=bd[i+3]>=al*.43;bd[i]=col[0];bd[i+1]=col[1];bd[i+2]=col[2];bd[i+3]=on?al:0}bx.putImageData(bi,0,0);D.gc=B}
+  let x0=D.gw,y0=D.gh,x1=-1,y1=-1;for(let y=0;y<D.gh;y++)for(let xx=0;xx<D.gw;xx++)if(D.G[y*D.gw+xx]){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y}
+  D.bb=x1<0?null:{x0:x0/D.gw,y0:y0/D.gh,x1:(x1+1)/D.gw,y1:(y1+1)/D.gh};
 }
 function loadSample(k){
   const w=480,c=document.createElement("canvas");c.width=c.height=w;const x=c.getContext("2d");
-  x.scale(w/100,w/100);x.lineWidth=[3.2,2.6,1.9,1.4][S.grade];x.lineCap=x.lineJoin="round";x.stroke(new Path2D(SAMPLES[k]));
+  x.scale(w/100,w/100);x.lineWidth=[3.2,2.6,1.9,1.4][S.grade];x.lineCap=x.lineJoin="round";x.stroke(new Path2D(SAMPLES[k]));D.gthick=x.lineWidth*w/100;
   const d=x.getImageData(0,0,w,w).data,G=new Uint8Array(w*w);for(let i=0;i<G.length;i++)G[i]=d[i*4+3]>60?1:0;
-  Object.assign(D,{key:k,gw:w,gh:w,G,strokes:[],best:S.dbest[k]||0,bestSelf:S.dbestSelf[k]||0});$("ddetail").hidden=true;
+  dlive=null;drival=null;dm.classList.remove("on");Object.assign(D,{key:k,gw:w,gh:w,G,strokes:[],best:S.dbest[k]||0,bestSelf:S.dbestSelf[k]||0});$("ddetail").hidden=true;
   makeGuideCanvas();layout();dsamples();$("dmsg").textContent=D.hide?"Draw it on your own! Look at the little picture.":"Trace the lines with your finger!";
 }
 function onFile(e){
@@ -918,28 +950,39 @@ function blur(a,w,h){
 function edges(){
   const w=D.fw,h=D.fh,lv=[[6,.05,50],[4,.08,28],[2,.12,14]][D.detail];
   let a=D.gray;for(let i=0;i<lv[0];i++)a=blur(a,w,h);
-  const m=new Float32Array(w*h);
-  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,gx=a[i-w+1]+2*a[i+1]+a[i+w+1]-a[i-w-1]-2*a[i-1]-a[i+w-1],gy=a[i+w-1]+2*a[i+w]+a[i+w+1]-a[i-w-1]-2*a[i-w]-a[i-w+1];m[i]=Math.hypot(gx,gy)}
+  const m=new Float32Array(w*h),GX=new Float32Array(w*h),GY=new Float32Array(w*h);
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,gx=a[i-w+1]+2*a[i+1]+a[i+w+1]-a[i-w-1]-2*a[i-1]-a[i+w-1],gy=a[i+w-1]+2*a[i+w]+a[i+w+1]-a[i-w-1]-2*a[i-w]-a[i-w+1];GX[i]=gx;GY[i]=gy;m[i]=Math.hypot(gx,gy)}
   const th=Math.max(Float32Array.from(m).sort().reverse()[Math.floor(w*h*lv[1])],24);
-  const G=new Uint8Array(w*h);for(let i=0;i<w*h;i++)G[i]=m[i]>=th?1:0;
-  const seen=new Uint8Array(w*h);
-  for(let i=0;i<w*h;i++)if(G[i]&&!seen[i]){const st=[i],comp=[];seen[i]=1;
-    while(st.length){const j=st.pop();comp.push(j);const x=j%w,y=(j-x)/w;
-      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=w||yy>=h)continue;const k=yy*w+xx;if(G[k]&&!seen[k]){seen[k]=1;st.push(k)}}}
-    if(comp.length<lv[2])comp.forEach(j=>G[j]=0)}
+  /* cleaner outlines: keep only the crest of each edge (thin line), then keep faint parts only when they connect to strong ones */
+  const T=new Uint8Array(w*h);
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,v=m[i];if(v<th*.5)continue;const ang=Math.atan2(GY[i],GX[i]),o=Math.round(((ang+Math.PI)%Math.PI)/(Math.PI/4))%4,st=[1,w+1,w,w-1][o];if(v>=m[i+st]&&v>=m[i-st])T[i]=v>=th?2:1}
+  const G0=new Uint8Array(w*h),seen=new Uint8Array(w*h),minC=[30,18,10][D.detail];
+  for(let i=0;i<w*h;i++)if(T[i]&&!seen[i]){const st=[i],comp=[];let strong=false;seen[i]=1;
+    while(st.length){const j=st.pop();comp.push(j);if(T[j]===2)strong=true;const x=j%w,y=(j-x)/w;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=w||yy>=h)continue;const k=yy*w+xx;if(T[k]&&!seen[k]){seen[k]=1;st.push(k)}}}
+    if(strong&&comp.length>=minC)comp.forEach(j=>G0[j]=1)}
+  let G=dil(G0,w,h,1);D.gthick=3;
+  /* drawings and coloring pages: if the picture is mostly light with dark lines, trace the dark lines themselves (one clean line instead of two edges) */
+  {const sorted=Float32Array.from(D.gray).sort(),bg=sorted[Math.floor(sorted.length*.5)],cut=bg-[70,55,40][D.detail];
+   const Dk=new Uint8Array(w*h);let nd=0;for(let i=0;i<w*h;i++)if(D.gray[i]<cut){Dk[i]=1;nd++}
+   const fr=nd/(w*h);if(bg>170&&fr>.004&&fr<.14){
+     /* filled dark shapes become outlines: drop pixels deep inside a dark area (thin lines are kept whole) */
+     {const inv=new Uint8Array(w*h);for(let i=0;i<w*h;i++)inv[i]=Dk[i]?0:1;const near=dil(inv,w,h,3);for(let i=0;i<w*h;i++)if(Dk[i]&&!near[i])Dk[i]=0}const sn=new Uint8Array(w*h),Dc=new Uint8Array(w*h);
+     for(let i=0;i<w*h;i++)if(Dk[i]&&!sn[i]){const st=[i],comp=[];sn[i]=1;while(st.length){const j=st.pop();comp.push(j);const x=j%w,y=(j-x)/w;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=w||yy>=h)continue;const k=yy*w+xx;if(Dk[k]&&!sn[k]){sn[k]=1;st.push(k)}}}if(comp.length>=minC)comp.forEach(j=>Dc[j]=1)}
+     G=Dc;D.gthick=4}}
   let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(G[y*w+x]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
   if(x1<0){x0=y0=0;x1=w-1;y1=h-1}
   const pad=8;x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad);
   const cw=x1-x0+1,ch=y1-y0+1,CG=new Uint8Array(cw*ch);for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)CG[y*cw+x]=G[(y+y0)*w+x+x0];
-  D.G=CG;D.gw=cw;D.gh=ch;D.strokes=[];makeGuideCanvas();layout();
+  D.G=CG;D.gw=cw;D.gh=ch;D.strokes=[];dlive=null;drival=null;dm.classList.remove("on");makeGuideCanvas();layout();
   let n=0;for(const v of CG)n+=v;
   $("dmsg").textContent=n<80?"I can't find clear lines in this one. Try a picture with one big thing on a plain background.":D.hide?"Draw it on your own! Look at the little picture.":"Trace the lines with your finger!";
   document.querySelectorAll("#ddetail button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===D.detail));
 }
 function layout(){
   const r=dpad.getBoundingClientRect(),dpr=window.devicePixelRatio||1;if(!r.width||!D.G)return;
-  [dg,di].forEach(c=>{c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)});
-  const a=D.gw/D.gh,rw=Math.min(r.width*.94,r.height*.94*a),rh=rw/a;
+  [dg,di,dm].forEach(c=>{c.width=Math.round(r.width*dpr);c.height=Math.round(r.height*dpr)});
+  const a=D.gw/D.gh,rw=Math.min(r.width*.88,r.height*.94*a),rh=rw/a;
   D.rect={x:(r.width-rw)/2,y:(r.height-rh)/2,w:rw,h:rh,dpr};drawGuide();drawInk();
 }
 function drawGuide(){
@@ -951,9 +994,17 @@ const pt=p=>[p.x*D.rect.w+D.rect.x,p.y*D.rect.h+D.rect.y];
 function strokeSeg(x,s,from){x.strokeStyle=s.c;x.lineWidth=s.w||6;x.lineCap=x.lineJoin="round";x.beginPath();const P=s.pts;const a=pt(P[Math.max(0,from-1)]);x.moveTo(a[0],a[1]);for(let i=from;i<P.length;i++){const b=pt(P[i]);x.lineTo(b[0],b[1])}if(P.length===1)x.lineTo(a[0]+.1,a[1]);x.stroke()}
 function drawInk(){const x=di.getContext("2d"),R=D.rect;if(!R)return;x.setTransform(R.dpr,0,0,R.dpr,0,0);x.clearRect(0,0,di.width,di.height);D.strokes.forEach(s=>strokeSeg(x,s,0))}
 const np=e=>{const r=di.getBoundingClientRect();return{x:(e.clientX-r.left-D.rect.x)/D.rect.w,y:(e.clientY-r.top-D.rect.y)/D.rect.h}};
-di.addEventListener("pointerdown",e=>{if(!D.rect||!okPointer(e)||dlive||(e.pointerType==="touch"&&!inZone(e,"d")))return;e.preventDefault();di.setPointerCapture(e.pointerId);dlive={id:e.pointerId,c:D.color,w:S.tool==="pen"?3:6,pts:[np(e)]};D.strokes.push(dlive);strokeSeg(di.getContext("2d"),dlive,0)});
-di.addEventListener("pointermove",e=>{if(!dlive||e.pointerId!==dlive.id)return;const n0=dlive.pts.length;for(const ev of evs(e)){const p=np(ev),q=dlive.pts[dlive.pts.length-1];if(Math.hypot((p.x-q.x)*D.rect.w,(p.y-q.y)*D.rect.h)>1){dlive.pts.push(p)}}if(dlive.pts.length>n0)strokeSeg(di.getContext("2d"),dlive,n0)});
-["pointerup","pointercancel"].forEach(t=>di.addEventListener(t,e=>{if(dlive&&e.pointerId===dlive.id)dlive=null}));
+let drival=null;
+const dropD=t=>{const i=D.strokes.indexOf(t);if(i>=0)D.strokes.splice(i,1);try{di.releasePointerCapture(t.id)}catch(err){}};
+function mkD(e){e.preventDefault();try{di.setPointerCapture(e.pointerId)}catch(err){}dm.classList.remove("on");const t={id:e.pointerId,type:e.pointerType,moved:0,c:D.color,w:S.tool==="pen"?3:6,pts:[np(e)]};D.strokes.push(t);strokeSeg(di.getContext("2d"),t,0);return t}
+di.addEventListener("pointerdown",e=>{if(!D.rect||!okPointer(e)||(e.pointerType==="touch"&&(!inZone(e,"d")||isPalm(e))))return;
+  if(dlive){if(e.pointerType!=="touch"||dlive.type!=="touch"||dlive.moved>30||drival)return;drival=mkD(e);return}
+  dlive=mkD(e)});
+di.addEventListener("pointermove",e=>{const t=dlive&&e.pointerId===dlive.id?dlive:drival&&e.pointerId===drival.id?drival:null;if(!t)return;const n0=t.pts.length;for(const ev of evs(e)){const p=np(ev),q=t.pts[t.pts.length-1];const dd=Math.hypot((p.x-q.x)*D.rect.w,(p.y-q.y)*D.rect.h);if(dd>1){t.moved+=dd;t.pts.push(p)}}if(t.pts.length>n0)strokeSeg(di.getContext("2d"),t,n0);
+  if(drival&&t.moved>30){const o=t===dlive?drival:dlive;if(o.moved<=30){dropD(o);dlive=t;drival=null;drawInk()}}});
+["pointerup","pointercancel","lostpointercapture"].forEach(ty=>di.addEventListener(ty,e=>{
+  if(drival&&e.pointerId===drival.id){if(drival.moved<=30){dropD(drival);drawInk()}drival=null;return}
+  if(dlive&&e.pointerId===dlive.id){if(drival){if(dlive.moved<=30){dropD(dlive);drawInk()}dlive=drival;drival=null}else dlive=null}}));
 function dil(A,w,h,r){
   const t=new Uint8Array(A.length),o=new Uint8Array(A.length),pre=new Int32Array(Math.max(w,h)+1);
   for(let y=0;y<h;y++){for(let x=0;x<w;x++)pre[x+1]=pre[x]+A[y*w+x];for(let x=0;x<w;x++)t[y*w+x]=pre[Math.min(w,x+r+1)]-pre[Math.max(0,x-r)]>0?1:0}
@@ -966,21 +1017,32 @@ function dcheck(){
   D.strokes.forEach(s=>{x.lineWidth=Math.max(1.5,(s.w||6)*w/D.rect.w);x.beginPath();s.pts.forEach((p,i)=>i?x.lineTo(p.x*w,p.y*h):x.moveTo(p.x*w,p.y*h));if(s.pts.length===1)x.lineTo(s.pts[0].x*w+.1,s.pts[0].y*h);x.stroke()});
   const d=x.getImageData(0,0,w,h).data,C=new Uint8Array(w*h);let nc=0;for(let i=0;i<w*h;i++)if(d[i*4+3]>40){C[i]=1;nc++}
   if(nc<30){$("dmsg").textContent="Draw on the picture first, then tap Done!";speak("Draw on the picture first, then tap Done!");return}
+  if(D.key==="photo"){const t="Lovely work! Your own photos are free practice.";cheer("Lovely work!",!D.hide);$("dmsg").textContent=t;speak("Lovely work!");return}
   const pn=S.tool==="pen",kk=Math.max(w,h)/240,base=[5,4,3.5,3][S.grade]-(pn?1:0),r=Math.max(2,Math.round((base+(D.hide?3:0))*kk)),dC=dil(C,w,h,r),dG=dil(D.G,w,h,r);let ng=0,cg=0,ca=0;
   for(let i=0;i<w*h;i++){if(D.G[i]){ng++;if(dC[i])cg++}if(C[i]&&dG[i])ca++}
   if(!ng)return;
-  const cov=cg/ng,acc=ca/nc,sc=Math.min(cov,acc),th=[[.65,.5,.35],[.75,.6,.45],[.8,.65,.5],[.85,.7,.55]][S.grade],stars=sc>=th[0]?3:sc>=th[1]?2:sc>=th[2]?1:0;
-  if(!stars){const t=cov<acc?"Good start! Keep going along the other lines.":"Try to stay on the lines. You can do it!";$("dmsg").textContent=t;speak(t);return}
-  const f=D.hide?"bestSelf":"best",pv=D[f]||0;if(stars>pv){D[f]=stars;if(D.key!=="photo"){(D.hide?S.dbestSelf:S.dbest)[D.key]=stars}addStars(stars-pv,D.hide);dsamples()}
+  const cov=cg/ng,acc=ca/nc;
+  /* Draw is the loosest activity: finished = most of the picture's lines are covered */
+  if(cov<[.72,.76,.8,.82][S.grade]){
+    const M=new Uint8Array(w*h);for(let i=0;i<w*h;i++)if(D.G[i]&&!dC[i])M[i]=1;const MM=dil(M,w,h,Math.max(1,Math.round(kk)));
+    const mc=document.createElement("canvas");mc.width=w;mc.height=h;const mx=mc.getContext("2d"),im=mx.createImageData(w,h);for(let i=0;i<w*h;i++)if(MM[i]){im.data[i*4]=255;im.data[i*4+1]=149;im.data[i*4+2]=0;im.data[i*4+3]=255}mx.putImageData(im,0,0);
+    const R=D.rect,X=dm.getContext("2d");X.setTransform(R.dpr,0,0,R.dpr,0,0);X.clearRect(0,0,dm.width,dm.height);X.drawImage(mc,R.x,R.y,R.w,R.h);
+    dm.classList.remove("on");void dm.offsetWidth;dm.classList.add("on");
+    const t="Keep going! Finish the orange lines.";$("dmsg").textContent=t;speak(t);return}
+  let ink=0;D.strokes.forEach(s=>{for(let i=1;i<s.pts.length;i++)ink+=Math.hypot((s.pts[i].x-s.pts[i-1].x)*w,(s.pts[i].y-s.pts[i-1].y)*h)});
+  const scribble=ink>2.5*ng/(D.gthick||3);
+  let stars=acc>=[.7,.75,.8,.85][S.grade]&&cov>=[.8,.85,.88,.9][S.grade]?3:acc>=[.5,.55,.6,.65][S.grade]?2:1;
+  if(scribble)stars=1;
+  const f=D.hide?"bestSelf":"best",pv=D[f]||0;if(stars>pv){D[f]=stars;(D.hide?S.dbestSelf:S.dbest)[D.key]=stars;addStars(stars-pv,D.hide);dsamples()}
   const word=["","Nice try!","Great job!","Perfect!"][stars];cheer(word+" "+"★".repeat(stars),!D.hide);speak(word);
-  $("dmsg").textContent=stars===3?(D.hide?"Amazing, all on your own!":"Now try “Draw on my own”!"):"Tap Clear to try for more stars.";
+  $("dmsg").textContent=stars===3?(D.hide?"Amazing, all on your own!":"Now try “No help”!"):scribble?"Slow down and follow the lines for more stars.":"Stay on the lines for more stars. Tap Clear to try again.";
 }
 $("dsamples").addEventListener("click",e=>{const b=e.target.closest("button.smp");if(b)loadSample(b.dataset.k)});
 $("dgroups").addEventListener("click",e=>{const b=e.target.closest("button[data-g]");if(b){S.dgrp=b.dataset.g;save();dsamples();loadSample(SGROUPS[S.dgrp].filter(dAllowed)[0])}});
 $("ddetail").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&D.gray){D.detail=+b.dataset.d;edges()}});
-$("dclear").onclick=()=>{if(D.strokes.length){const bs=D.strokes.slice();undoToast(()=>{D.strokes=bs;drawInk()})}D.strokes=[];drawInk()};
-$("dundo").onclick=()=>{D.strokes.pop();drawInk()};
-$("dmode").onclick=()=>{D.hide=!D.hide;$("dmode").innerHTML=D.hide?'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Help</span>':'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-3 3.5M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1"/></svg><span>No help</span>';D.strokes=[];drawGuide();drawInk();$("dmsg").textContent=D.hide?"Draw it on your own! Look at the little picture.":"Trace the lines with your finger!"};
+$("dclear").onclick=()=>{dlive=null;drival=null;dm.classList.remove("on");if(D.strokes.length){const bs=D.strokes.slice(),ck=D.key+"|"+D.hide+"|"+D.detail;undoToast(()=>{if(ck!==D.key+"|"+D.hide+"|"+D.detail)return;dlive=null;drival=null;D.strokes=bs;drawInk()})}D.strokes=[];drawInk()};
+$("dundo").onclick=()=>{dlive=null;drival=null;D.strokes.pop();drawInk()};
+$("dmode").onclick=()=>{D.hide=!D.hide;dlive=null;drival=null;dm.classList.remove("on");dm.getContext("2d").clearRect(0,0,dm.width,dm.height);$("dmode").innerHTML=D.hide?'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Help</span>':'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-3 3.5M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1"/></svg><span>No help</span>';D.strokes=[];drawGuide();drawInk();$("dmsg").textContent=D.hide?"Draw it on your own! Look at the little picture.":"Trace the lines with your finger!"};
 $("ddone").onclick=dcheck;
 $("dcolors").innerHTML=DC.map((c,i)=>`<button class="sw2" data-c="${c}" style="background:${c}" aria-label="color ${i+1}" aria-pressed="${i===0}"></button>`).join("");
 $("dcolors").addEventListener("click",e=>{const b=e.target.closest(".sw2");if(b){D.color=b.dataset.c;document.querySelectorAll(".sw2").forEach(x=>x.setAttribute("aria-pressed",x===b))}});
@@ -998,7 +1060,7 @@ function applyGrade(){
   if(typeof dsamples==="function"&&D.key!=="photo"){dFix();dsamples();const k=dAllowed(D.key||"")?D.key:SGROUPS[S.dgrp].filter(dAllowed)[0];loadSample(k)}
 }
 function voiceOpts(sel,pre,cur){const vs=sVoices.filter(v=>v.lang.toLowerCase().startsWith(pre));sel.innerHTML=`<option value="">Automatic</option>`+vs.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("");sel.value=vs.some(v=>v.voiceURI===cur)?cur:"";sel.disabled=!vs.length;if(!vs.length)sel.innerHTML=`<option>No ${pre==="es"?"Spanish":"English"} voice on this device</option>`}
-function syncSheet(){try{sLoad()}catch(e){}voiceOpts($("ven"),"en",S.vEn);voiceOpts($("ves"),"es",S.vEs);document.querySelectorAll("#sgrade button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.grade===S.grade));$("tcozy").checked=!!S.cozy;$("tmic").checked=!!S.mic;document.querySelectorAll("#stool button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tool===S.tool));document.querySelectorAll("#sbrk button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.brk===S.brk))}
+function syncSheet(){try{sLoad()}catch(e){}voiceOpts($("ven"),"en",S.vEn);voiceOpts($("ves"),"es",S.vEs);document.querySelectorAll("#sgrade button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.grade===S.grade));$("tcozy").checked=!!S.cozy;document.querySelectorAll("#stool button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tool===S.tool));document.querySelectorAll("#sbrk button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.brk===S.brk))}
 let gateOk=0,gateCb=null,holdT=0;
 function gate(cb){if(Date.now()-gateOk<180000){cb();return}gateCb=cb;$("gate").hidden=false;$("holdb").classList.remove("on")}
 const holdStop=()=>{clearTimeout(holdT);$("holdb").classList.remove("on")};
@@ -1015,7 +1077,6 @@ $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();r
   if(b.dataset.grade!==undefined){S.grade=+b.dataset.grade;S.lset=LSETS[S.grade][0][0];save();applyPrefs();syncSheet();applyGrade()}
   if(b.dataset.tool){S.tool=b.dataset.tool;save();applyPrefs();syncSheet();drawLetter();if(D.G){D.strokes=[];drawInk()}}
   if(b.dataset.brk!==undefined){S.brk=+b.dataset.brk;active=0;save();syncSheet()}});
-$("tmic").onchange=()=>{S.mic=$("tmic").checked;save();if(W&&S.wmode==="read")newWord()};
 $("ven").onchange=()=>{S.vEn=$("ven").value;save()};$("ves").onchange=()=>{S.vEs=$("ves").value;save()};
 $("sheet").addEventListener("click",e=>{const t=e.target.closest("button[data-try]");if(t){warned=false;t.dataset.try==="es"?sayIt("¡Hola! Vamos a practicar.","es-US",.85):sayIt("Hello! Let's practice.","en-US",.85)}});
 $("tcozy").onchange=()=>{S.cozy=$("tcozy").checked;save();applyPrefs()};
@@ -1034,9 +1095,12 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&hosted&&n
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 /* ---------- writing zone & screen fit ---------- */
 function zoneRect(k){if(k==="w"){const g=document.getElementById("guide");if(!g)return null;const r=g.getBoundingClientRect(),pr=cv.getBoundingClientRect(),m=Math.max(50,r.height*.35);return{l:Math.max(pr.left,r.left-m),r:Math.min(pr.right,r.right+m),t:pr.top,b:pr.bottom}}
-  const R=D.rect,pr=di.getBoundingClientRect();if(!R)return null;return{l:pr.left+R.x-30,r:pr.left+R.x+R.w+30,t:pr.top+R.y-30,b:pr.top+R.y+R.h+30}}
+    const R=D.rect,pr=di.getBoundingClientRect();if(!R)return null;
+  /* only the picture's own lines (plus a margin) start a stroke, so swipes on the empty space scroll the page; without help the whole frame is the page */
+  const b=(!D.hide&&D.bb)||{x0:0,y0:0,x1:1,y1:1},m=24;
+  return{l:pr.left+R.x+b.x0*R.w-m,r:pr.left+R.x+b.x1*R.w+m,t:pr.top+R.y+b.y0*R.h-m,b:pr.top+R.y+b.y1*R.h+m}}
 function inZone(e,k){const z=zoneRect(k);return !z||(e.clientX>=z.l&&e.clientX<=z.r&&e.clientY>=z.t&&e.clientY<=z.b)}
-[[cv,"w"],[di,"d"]].forEach(([el,k])=>el.addEventListener("touchstart",e=>{if(e.touches.length===1&&inZone(e.touches[0],k))e.preventDefault()},{passive:false}));
+[[cv,"w"],[di,"d"]].forEach(([el,k])=>el.addEventListener("touchstart",e=>{if([...e.changedTouches].some(t=>inZone(t,k)))e.preventDefault()},{passive:false}));
 function fitPads(scrollTo){
   const vis=!$("write").hidden?["write","wmsg"]:!$("draw").hidden?["dpad","dmsg"]:null;if(!vis)return;
   const pad=vis[0]==="write"?document.querySelector("#write .pad"):$("dpad"),anc=$(vis[1]);if(!pad||!anc)return;
