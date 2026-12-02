@@ -54,7 +54,7 @@ section[hidden],[hidden]{display:none!important}
 .lt small{position:absolute;left:0;right:0;bottom:1px;font-size:10px;line-height:1;color:#c98a00;letter-spacing:-1px}
 .lt[aria-current=true] small{color:var(--yel)}
 .pad{height:clamp(300px,56vh,500px);position:relative;overflow:hidden}
-.pad svg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.pad svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
 .guide{fill:none;stroke:var(--guide);stroke-width:17;stroke-linecap:round;stroke-linejoin:round}
 .guide.hid{stroke:transparent}
 .anim{fill:none;stroke:var(--red);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
@@ -130,7 +130,7 @@ textarea{width:100%;font:13px/1.4 ui-monospace,monospace;min-height:64px;border-
 .colors{margin-top:10px;gap:8px}
 .sw2{width:44px;height:44px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--edge);cursor:pointer}
 .sw2[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
-#dpad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#dpad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 #ddetail{margin-top:2px}
 .snd{position:fixed;left:50%;translate:-50% 0;max-width:min(92vw,520px);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:15px;z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 /* ---- iOS-style finish ---- */
@@ -297,6 +297,10 @@ html.g3 .prob{font-size:clamp(34px,9vw,54px)}
 #wmodes button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 5px rgba(0,0,0,.16)}
 #gchange b{margin:0 2px}.offl{display:inline-block;margin-bottom:4px;padding:3px 10px;border-radius:999px;background:light-dark(rgba(52,199,89,.12),rgba(48,209,88,.18));color:light-dark(#1f7a35,#6fdc8c);font-weight:600}
 #lsets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.vitem{flex-wrap:wrap}.vrow{display:flex;gap:8px;align-items:center;flex:1;min-width:220px;justify-content:flex-end}
+.vrow select{flex:1;min-width:0;max-width:260px;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--edge);background:var(--fill);color:var(--ink);padding:0 8px}
+.vrow .btn{min-height:44px;padding:8px 14px}
+@media (orientation:landscape) and (max-height:620px){header{padding-top:6px;padding-bottom:6px}.logo{width:34px;height:34px}.wordmark{height:32px}nav{margin-top:6px}nav button{min-height:38px}main{padding-top:10px}}
 </style>
 </head>
 <body>
@@ -338,10 +342,10 @@ html.g3 .prob{font-size:clamp(34px,9vw,54px)}
   <div class="seg" id="dgroups" aria-label="Picture groups"></div>
   <div class="scroll" id="dsamples" aria-label="Pick a picture"></div>
   <div class="seg" id="ddetail" hidden aria-label="How many lines"><button data-d="0" aria-pressed="false">Simple</button><button data-d="1" aria-pressed="true">Medium</button><button data-d="2" aria-pressed="false">Detailed</button></div>
+  <div class="msg" id="dmsg" aria-live="polite"></div>
   <div class="row tools"><button class="btn" id="dmode"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 9 6 9 6a15 15 0 0 1-3 3.5M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6c1.6 0 3-.4 4.3-1.1"/></svg><span>No help</span></button><button class="btn" id="dundo"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>Undo</span></button><button class="btn" id="dclear"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span>Clear</span></button><button class="btn go" id="ddone"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Done</span></button></div>
   <div class="row colors" id="dcolors" aria-label="Crayon colors"></div>
   <div class="pad" id="dpad"><canvas id="dg"></canvas><canvas id="di" aria-label="Drawing pad"></canvas></div>
-  <div class="msg" id="dmsg" aria-live="polite"></div>
   <p class="tip">Tap “My picture” to use a photo. Best photos have one big thing on a plain background, like a toy, a pet or a coloring page.</p>
 </section>
 <details><summary>For grown-ups</summary>
@@ -354,9 +358,9 @@ html.g3 .prob{font-size:clamp(34px,9vw,54px)}
 <li><b>Grown-up lock:</b> the gear and this section open only after pressing and holding a button for 2 seconds.</li>
 <li><b>Two kinds of stars:</b> gold stars are “on my own” (writing or drawing without the guide, reading without tapping Hear it, right on the first try). Blue stars are “with help” (tracing the guide, after hearing the word, right on a second try). Stars you already had before this change count as “with help”.</li>
 <li><b>Grade (in Settings, or tap the orange grade badge):</b> K, 1, 2 or 3. It changes the letters (print abc, ABC, 123 and print words first for K–1 like schools do, with Cursive one tap away; print and cursive words for grade 2; cursive words for grade 3), the math topics and levels, the sight words, sentences, and adds “Spell it” for grades 2–3.</li>
-<li><b>Settings (gear, top right):</b> Finger or Stylus writing, Cozy screen (a warm, softer tint for the app only), and a break reminder that pauses play for 20 seconds of eye rest after 10, 15 or 20 minutes of practice.</li>
+<li><b>Settings (gear, top right):</b> English and Spanish voice choice, Finger or Stylus writing, Cozy screen (a warm, softer tint for the app only), and a break reminder that pauses play for 20 seconds of eye rest after 10, 15 or 20 minutes of practice.</li>
 <li><b>Privacy:</b> the app works offline and sends no data anywhere. There are no accounts, ads or tracking. Only opening it the first time, and checking for updates, contacts the website it is hosted on.</li>
-<li><b>Version 1.0</b> (November 2026). Updates install on their own when the app is reopened online.</li>
+<li><b>Version 1.1</b> (December 2026). Updates install on their own when the app is reopened online.</li>
 <li>Progress is saved in this browser on this device only. Nothing is sent anywhere, and there are no ads or sign-ups.</li>
 </ul>
 <p><b>Move progress to another device</b><br>Tap Copy, send the code to yourself (text or email), then paste it on the other device and tap Load.</p>
@@ -364,7 +368,7 @@ html.g3 .prob{font-size:clamp(34px,9vw,54px)}
 <textarea id="code" aria-label="Progress code" placeholder="Paste a progress code here, then tap Load code"></textarea>
 <div class="row" style="margin-top:10px"><button class="btn" id="gchange">Grade: <b id="ggrade">1st</b> · change</button><button class="btn" id="tsound">Test sound</button><button class="btn" id="upd">Check for updates</button><button class="btn" id="reset">Reset progress</button><span id="pmsg" aria-live="polite"></span></div>
 </details>
-<footer class="credit"><span class="offl">Works offline · Sends no data</span><br>Scribble Stars v1.0 · Made by <a href="https://github.com/Navi-analyst/scribble-stars">Navi-analyst</a> · MIT License</footer>
+<footer class="credit"><span class="offl">Works offline · Sends no data</span><br>Scribble Stars v1.1 · Made by <a href="https://github.com/Navi-analyst/scribble-stars">Navi-analyst</a> · MIT License</footer>
 </main>
 <div class="cheer" id="cheer" aria-hidden="true"></div>
 <div class="snd" id="snd" role="status" hidden></div>
@@ -372,6 +376,8 @@ html.g3 .prob{font-size:clamp(34px,9vw,54px)}
 <div class="grab"></div><h2>Settings</h2>
 <div class="group">
  <div class="item"><span>Grade<small>Sets the activities and difficulty</small></span><div class="mini" id="sgrade"><button data-grade="0">K</button><button data-grade="1">1</button><button data-grade="2">2</button><button data-grade="3">3</button></div></div>
+ <div class="item vitem"><label for="ven">English voice</label><div class="vrow"><select id="ven"></select><button class="btn" data-try="en">Try</button></div></div>
+ <div class="item vitem"><label for="ves">Spanish voice</label><div class="vrow"><select id="ves"></select><button class="btn" data-try="es">Try</button></div></div>
  <div class="item"><span>Writing with</span><div class="mini" id="stool"><button data-tool="finger">Finger</button><button data-tool="pen">Stylus</button></div></div>
  <div class="item"><label for="tmic">Microphone check<small>Only inside Claude. Speech is sent to Claude to check the word.</small></label><input type="checkbox" class="tog" id="tmic"></div>
  <div class="item"><label for="tcozy">Cozy screen<small>Warmer, softer colors</small></label><input type="checkbox" class="tog" id="tcozy"></div>
@@ -453,7 +459,7 @@ function sayIt(t,lang,rate){
   if(!ss||!window.SpeechSynthesisUtterance){soundNote("This browser can't read words aloud. Open the link in Chrome, Safari or the Silk browser.");return}
   if(!sVoices.length)sLoad();
   const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=rate||.85;u.volume=1;
-  const v=sVoices.find(v=>v.lang.replace("_","-")===lang)||sVoices.find(v=>v.lang.slice(0,2)===lang.slice(0,2));if(v)u.voice=v;
+  const want=lang.startsWith("es")?S.vEs:S.vEn,v=(want&&sVoices.find(v=>v.voiceURI===want))||sVoices.find(v=>v.lang.replace("_","-")===lang)||sVoices.find(v=>v.lang.slice(0,2)===lang.slice(0,2));if(v)u.voice=v;
   let started=false;u.onstart=()=>{started=true};
   u.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled")soundNote("Sound didn't play ("+e.error+"). Check the volume, or open the link in Chrome, Safari or Silk.")};
   curU=u;
@@ -518,7 +524,7 @@ function watch(){
   speak(sayLt(cur));
 }
 function toPt(e){const p=cv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform($("ink").getScreenCTM().inverse())}
-cv.addEventListener("pointerdown",e=>{if(!okPointer(e)||live)return;e.preventDefault();cv.setPointerCapture(e.pointerId);const p=toPt(e);live={id:e.pointerId,pts:[p],el:document.createElementNS("http://www.w3.org/2000/svg","polyline")};live.el.setAttribute("class","ink");$("ink").appendChild(live.el);strokes.push(live.pts);upd()});
+cv.addEventListener("pointerdown",e=>{if(!okPointer(e)||live||(e.pointerType==="touch"&&!inZone(e,"w")))return;e.preventDefault();cv.setPointerCapture(e.pointerId);const p=toPt(e);live={id:e.pointerId,pts:[p],el:document.createElementNS("http://www.w3.org/2000/svg","polyline")};live.el.setAttribute("class","ink");$("ink").appendChild(live.el);strokes.push(live.pts);upd()});
 cv.addEventListener("pointermove",e=>{if(!live||e.pointerId!==live.id)return;let ch=false;for(const ev of evs(e)){const p=toPt(ev),q=live.pts[live.pts.length-1];if(Math.hypot(p.x-q.x,p.y-q.y)>(S.tool==="pen"?.6:1.2)){live.pts.push(p);ch=true}}if(ch)upd()});
 const end=e=>{if(live&&e.pointerId===live.id)live=null};
 cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
@@ -563,7 +569,7 @@ const MC=[
 const mAvail=()=>MC.filter(c=>c.r[S.grade]);
 const mRange=id=>MC.find(c=>c.id===id).r[S.grade]||[1,1];
 S.mcat=S.mcat||"add";S.mlv=S.mlv||{};
-let M=null;S.mh=S.mh||{};
+const RECENT={};let M=null;S.mh=S.mh||{};
 const R=(a,b)=>a+rnd(b-a+1);
 const dotsAdd=(a,b,e=0)=>'<span class="dot"></span>'.repeat(a)+'<span class="dot b"></span>'.repeat(b)+'<span class="dot e"></span>'.repeat(e);
 const dotsSub=(a,b)=>Array.from({length:a},(_,i)=>`<span class="dot${i>=a-b?" x":""}"></span>`).join("");
@@ -599,9 +605,9 @@ GEN.cmp=l=>{if(l===2&&S.grade>=2){const a=R(100,999),b=Math.random()<.15?a:Math.
  if(l===0){const a=R(1,10),b=Math.random()<.2?a:R(1,10);return{q:`${a}  ◯  ${b}`,vis:`<div class="arr"><div>${'<span class="dot"></span>'.repeat(a)}</div><div>${'<span class="dot b"></span>'.repeat(b)}</div></div>`,ans:a<b?"<":a>b?">":"=",opts:["<","=",">"],say:`Is ${a} less than, equal to, or greater than ${b}?`,hint:"Which row has more dots? The open mouth eats the bigger number."}}return _cmp(l)};
 const CEM=["🍎","⭐","🐟","🌸","🚗","🐞","🎈","🍓","🐤","⚽"];
 GEN.count=l=>{const n=l===0?R(1,10):R(8,20),e=CEM[rnd(CEM.length)],rows=[];for(let i=0;i<n;i+=5)rows.push(`<div class="five">${`<span>${e}</span>`.repeat(Math.min(5,n-i))}</div>`);return{q:"How many?",vis:`<div class="cnt">${rows.join("")}</div>`,ans:n,qa:`${n}`,say:"How many are there? Count them.",hint:"Touch each one as you count."}};
-const SHP={circle:'<circle cx="50" cy="50" r="40"/>',square:'<rect x="12" y="12" width="76" height="76"/>',triangle:'<path d="M50 8 L92 88 L8 88 Z"/>',rectangle:'<rect x="4" y="24" width="92" height="52"/>',oval:'<ellipse cx="50" cy="50" rx="46" ry="30"/>',hexagon:'<path d="M28 10 L72 10 L94 50 L72 90 L28 90 L6 50 Z"/>',trapezoid:'<path d="M30 20 L70 20 L94 80 L6 80 Z"/>',pentagon:'<path d="M50 6 L94 38 L77 92 L23 92 L6 38 Z"/>'};
+const SHP={circle:'<circle cx="50" cy="50" r="40"/>',square:'<rect x="12" y="12" width="76" height="76"/>',triangle:'<path d="M50 8 L92 88 L8 88 Z"/>',rectangle:'<rect x="4" y="24" width="92" height="52"/>',oval:'<ellipse cx="50" cy="50" rx="46" ry="30"/>',hexagon:'<path d="M28 10 L72 10 L94 50 L72 90 L28 90 L6 50 Z"/>',trapezoid:'<path d="M30 20 L70 20 L94 80 L6 80 Z"/>',pentagon:'<path d="M50 6 L94 38 L77 92 L23 92 L6 38 Z"/>',heart:'<path d="M50 88 C20 66 6 48 10 30 C14 12 38 8 50 28 C62 8 86 12 90 30 C94 48 80 66 50 88 Z"/>',star:'<path d="M50 6 L61 37 L94 37 L67 57 L77 90 L50 70 L23 90 L33 57 L6 37 L39 37 Z"/>',diamond:'<path d="M50 4 L88 50 L50 96 L12 50 Z"/>',semicircle:'<path d="M8 70 A42 42 0 0 1 92 70 Z"/>'};
 const SCOL=["#ff9500","#34c759","#007aff","#af52de","#ff2d55","#ffcc00"];
-GEN.shape=l=>{const pool=l===1?["circle","square","triangle","rectangle","oval"]:Object.keys(SHP),n=pool[rnd(pool.length)],c=SCOL[rnd(SCOL.length)],o=shuffle([n,...shuffle(pool.filter(x=>x!==n&&!(n==="square"&&x==="rectangle"))).slice(0,3)]);
+GEN.shape=l=>{const pool=l===1?["circle","square","triangle","rectangle","oval","heart","star","diamond"]:Object.keys(SHP),n=pool[rnd(pool.length)],c=SCOL[rnd(SCOL.length)],o=shuffle([n,...shuffle(pool.filter(x=>x!==n&&!(n==="square"&&x==="rectangle"))).slice(0,3)]);
  return{shapeIcons:1,q:"What shape is this?",vis:`<svg class="shp" viewBox="0 0 100 100"><g fill="${c}" fill-opacity=".85" stroke="${c}" stroke-width="3" stroke-linejoin="round">${SHP[n]}</g></svg>`,ans:n,qa:n,opts:o,say:"What shape is this?",hint:"Count the sides and corners."}};
 function clockSVG(h,m){let t="",k="";for(let i=1;i<=12;i++){const a=i*Math.PI/6;t+=`<text x="${(50+35*Math.sin(a)).toFixed(1)}" y="${(50-35*Math.cos(a)+4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${i}</text>`}
  for(let i=0;i<60;i++){const a=i*Math.PI/30,r1=i%5?44:41;k+=`<line x1="${(50+46*Math.sin(a)).toFixed(1)}" y1="${(50-46*Math.cos(a)).toFixed(1)}" x2="${(50+r1*Math.sin(a)).toFixed(1)}" y2="${(50-r1*Math.cos(a)).toFixed(1)}" stroke="currentColor" stroke-width="${i%5?.6:1.4}"/>`}
@@ -636,7 +642,8 @@ const SYM={"<":"less than",">":"greater than","=":"equal to"};
 function mathCats(){if(!mAvail().some(c=>c.id===S.mcat))S.mcat=mAvail()[0].id;$("mcats").innerHTML=mAvail().map(c=>`<button class="cat" data-c="${c.id}" aria-pressed="${c.id===S.mcat}">${c.n}</button>`).join("")}
 function newMath(){
   if(!mAvail().some(x=>x.id===S.mcat))S.mcat=mAvail()[0].id;
-  const pool=mAvail().filter(x=>x.id!=="mix").map(x=>x.id),c=S.mcat==="mix"?pool[rnd(pool.length)]:S.mcat,[lo,hi]=mRange(c),lv=Math.max(lo,Math.min(hi,S.mlv[c]??lo)),p=GEN[c](lv);
+  const pool=mAvail().filter(x=>x.id!=="mix").map(x=>x.id),c=S.mcat==="mix"?pool[rnd(pool.length)]:S.mcat,[lo,hi]=mRange(c),lv=Math.max(lo,Math.min(hi,S.mlv[c]??lo));
+  const rec=(RECENT[c]=RECENT[c]||[]);let p,key,tries=0;do{p=GEN[c](lv);key=p.q+"|"+p.ans;}while(rec.includes(key)&&++tries<40);rec.push(key);if(rec.length>10)rec.shift();
   M=Object.assign(p,{c,lv,lo,hi,tried:false});
   $("mlvl").textContent=(S.mcat==="mix"?"Mix it up · ":"")+MC.find(x=>x.id===c).n+" · Level "+(lv-lo+1);
   $("dots").innerHTML=p.vis;
@@ -736,9 +743,10 @@ const hasEs=()=>sVoices.some(v=>/^es/i.test(v.lang));
 const voices={get length(){return sVoices.length}};
 function speakL(t){sayIt(t,isEs()?"es-US":"en-US",.8)}
 const T=(en,es)=>isEs()?es:en;
+const recentW=[];
 function pick(items){
   const r=shuffle(items.slice()).sort((x,y)=>(S.wscore[wkey(x)]||0)-(S.wscore[wkey(y)]||0));
-  let w,n=0;do{w=r[rnd(Math.min(6,r.length))]}while(r.length>1&&wkey(w)===lastW&&++n<20);lastW=wkey(w);return w;
+  const keep=Math.min(6,Math.max(0,r.length-3));let w,n=0;do{w=r[rnd(Math.min(8,r.length))]}while(r.length>1&&recentW.slice(-Math.max(1,keep)).includes(wkey(w))&&++n<40);recentW.push(wkey(w));if(recentW.length>8)recentW.shift();return w;
 }
 function segs(){
   document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===S.lang));
@@ -943,7 +951,7 @@ const pt=p=>[p.x*D.rect.w+D.rect.x,p.y*D.rect.h+D.rect.y];
 function strokeSeg(x,s,from){x.strokeStyle=s.c;x.lineWidth=s.w||6;x.lineCap=x.lineJoin="round";x.beginPath();const P=s.pts;const a=pt(P[Math.max(0,from-1)]);x.moveTo(a[0],a[1]);for(let i=from;i<P.length;i++){const b=pt(P[i]);x.lineTo(b[0],b[1])}if(P.length===1)x.lineTo(a[0]+.1,a[1]);x.stroke()}
 function drawInk(){const x=di.getContext("2d"),R=D.rect;if(!R)return;x.setTransform(R.dpr,0,0,R.dpr,0,0);x.clearRect(0,0,di.width,di.height);D.strokes.forEach(s=>strokeSeg(x,s,0))}
 const np=e=>{const r=di.getBoundingClientRect();return{x:(e.clientX-r.left-D.rect.x)/D.rect.w,y:(e.clientY-r.top-D.rect.y)/D.rect.h}};
-di.addEventListener("pointerdown",e=>{if(!D.rect||!okPointer(e)||dlive)return;e.preventDefault();di.setPointerCapture(e.pointerId);dlive={id:e.pointerId,c:D.color,w:S.tool==="pen"?3:6,pts:[np(e)]};D.strokes.push(dlive);strokeSeg(di.getContext("2d"),dlive,0)});
+di.addEventListener("pointerdown",e=>{if(!D.rect||!okPointer(e)||dlive||(e.pointerType==="touch"&&!inZone(e,"d")))return;e.preventDefault();di.setPointerCapture(e.pointerId);dlive={id:e.pointerId,c:D.color,w:S.tool==="pen"?3:6,pts:[np(e)]};D.strokes.push(dlive);strokeSeg(di.getContext("2d"),dlive,0)});
 di.addEventListener("pointermove",e=>{if(!dlive||e.pointerId!==dlive.id)return;const n0=dlive.pts.length;for(const ev of evs(e)){const p=np(ev),q=dlive.pts[dlive.pts.length-1];if(Math.hypot((p.x-q.x)*D.rect.w,(p.y-q.y)*D.rect.h)>1){dlive.pts.push(p)}}if(dlive.pts.length>n0)strokeSeg(di.getContext("2d"),dlive,n0)});
 ["pointerup","pointercancel"].forEach(t=>di.addEventListener(t,e=>{if(dlive&&e.pointerId===dlive.id)dlive=null}));
 function dil(A,w,h,r){
@@ -989,7 +997,8 @@ function applyGrade(){
   segs();W=null;$("wcard").innerHTML="";if(!$("words").hidden)newWord();
   if(typeof dsamples==="function"&&D.key!=="photo"){dFix();dsamples();const k=dAllowed(D.key||"")?D.key:SGROUPS[S.dgrp].filter(dAllowed)[0];loadSample(k)}
 }
-function syncSheet(){document.querySelectorAll("#sgrade button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.grade===S.grade));$("tcozy").checked=!!S.cozy;$("tmic").checked=!!S.mic;document.querySelectorAll("#stool button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tool===S.tool));document.querySelectorAll("#sbrk button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.brk===S.brk))}
+function voiceOpts(sel,pre,cur){const vs=sVoices.filter(v=>v.lang.toLowerCase().startsWith(pre));sel.innerHTML=`<option value="">Automatic</option>`+vs.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("");sel.value=vs.some(v=>v.voiceURI===cur)?cur:"";sel.disabled=!vs.length;if(!vs.length)sel.innerHTML=`<option>No ${pre==="es"?"Spanish":"English"} voice on this device</option>`}
+function syncSheet(){try{sLoad()}catch(e){}voiceOpts($("ven"),"en",S.vEn);voiceOpts($("ves"),"es",S.vEs);document.querySelectorAll("#sgrade button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.grade===S.grade));$("tcozy").checked=!!S.cozy;$("tmic").checked=!!S.mic;document.querySelectorAll("#stool button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tool===S.tool));document.querySelectorAll("#sbrk button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.brk===S.brk))}
 let gateOk=0,gateCb=null,holdT=0;
 function gate(cb){if(Date.now()-gateOk<180000){cb();return}gateCb=cb;$("gate").hidden=false;$("holdb").classList.remove("on")}
 const holdStop=()=>{clearTimeout(holdT);$("holdb").classList.remove("on")};
@@ -1007,6 +1016,8 @@ $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet"){closeSheet();r
   if(b.dataset.tool){S.tool=b.dataset.tool;save();applyPrefs();syncSheet();drawLetter();if(D.G){D.strokes=[];drawInk()}}
   if(b.dataset.brk!==undefined){S.brk=+b.dataset.brk;active=0;save();syncSheet()}});
 $("tmic").onchange=()=>{S.mic=$("tmic").checked;save();if(W&&S.wmode==="read")newWord()};
+$("ven").onchange=()=>{S.vEn=$("ven").value;save()};$("ves").onchange=()=>{S.vEs=$("ves").value;save()};
+$("sheet").addEventListener("click",e=>{const t=e.target.closest("button[data-try]");if(t){warned=false;t.dataset.try==="es"?sayIt("¡Hola! Vamos a practicar.","es-US",.85):sayIt("Hello! Let's practice.","en-US",.85)}});
 $("tcozy").onchange=()=>{S.cozy=$("tcozy").checked;save();applyPrefs()};
 $("stest").onclick=()=>{warned=false;sayIt("Hello! Let's practice.","en-US",.9)};
 let active=0,lastAct=Date.now(),brkT=0;
@@ -1021,7 +1032,25 @@ $("upd").onclick=async()=>{$("pmsg").textContent="Checking…";try{const r=navig
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&hosted&&navigator.onLine&&Date.now()-loadedAt>6*3600e3&&$("brk").hidden)location.reload()});
 /* offline support when hosted (e.g. GitHub Pages); ignored elsewhere */
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude/.test(location.hostname))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+/* ---------- writing zone & screen fit ---------- */
+function zoneRect(k){if(k==="w"){const g=document.getElementById("guide");if(!g)return null;const r=g.getBoundingClientRect(),pr=cv.getBoundingClientRect(),m=Math.max(50,r.height*.35);return{l:Math.max(pr.left,r.left-m),r:Math.min(pr.right,r.right+m),t:pr.top,b:pr.bottom}}
+  const R=D.rect,pr=di.getBoundingClientRect();if(!R)return null;return{l:pr.left+R.x-30,r:pr.left+R.x+R.w+30,t:pr.top+R.y-30,b:pr.top+R.y+R.h+30}}
+function inZone(e,k){const z=zoneRect(k);return !z||(e.clientX>=z.l&&e.clientX<=z.r&&e.clientY>=z.t&&e.clientY<=z.b)}
+[[cv,"w"],[di,"d"]].forEach(([el,k])=>el.addEventListener("touchstart",e=>{if(e.touches.length===1&&inZone(e.touches[0],k))e.preventDefault()},{passive:false}));
+function fitPads(scrollTo){
+  const vis=!$("write").hidden?["write","wmsg"]:!$("draw").hidden?["dpad","dmsg"]:null;if(!vis)return;
+  const pad=vis[0]==="write"?document.querySelector("#write .pad"):$("dpad"),anc=$(vis[1]);if(!pad||!anc)return;
+  const top=pad.getBoundingClientRect().top+scrollY,at=anc.getBoundingClientRect().top+scrollY,ih=innerHeight;
+  let h=ih-top-12;if(h<320){h=ih-(top-at)-12;if(scrollTo)scrollTo=at-6}else scrollTo=scrollTo?0:false;
+  pad.style.height=Math.max(200,Math.min(820,h))+"px";
+  if(scrollTo!==false&&scrollTo!==undefined)window.scrollTo({top:scrollTo,behavior:"instant"});
+  if(vis[0]!=="write"&&typeof layout==="function")layout();
+}
+let fitT=0,lastO=innerWidth>innerHeight;
+addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(()=>{const o=innerWidth>innerHeight,rot=o!==lastO;lastO=o;fitPads(rot)},150)});
+tabs.forEach(b=>b.addEventListener("click",()=>setTimeout(()=>fitPads(true),30)));
 applyGrade();
+setTimeout(()=>fitPads(true),60);
 
 }
 </script>

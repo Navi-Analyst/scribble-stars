@@ -1,5 +1,5 @@
 /* Scribble Stars offline helper. Copyright (c) 2026 Navi-analyst. MIT License. */
-const CACHE = "scribble-stars-v2";
+const CACHE = "scribble-stars-v3";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

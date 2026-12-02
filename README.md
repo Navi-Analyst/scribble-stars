@@ -6,7 +6,14 @@ A free, ad-free learning app for kids in **Kindergarten through Grade 3**: handw
 
 Made by **Navi-analyst**. I designed it for my daughter, and built it with help from Claude (Anthropic).
 
-Version 1.0 · November 2026
+Version 1.1 · December 2026
+
+## What's new in 1.1
+
+- **Writing pads fit the screen** in portrait and landscape, and line up when the device rotates.
+- **Scroll without scribbling:** swiping on the empty part of a writing pad scrolls the page. Only touches near the letter or picture draw.
+- **Voice choice:** pick the English and Spanish read-aloud voices in Settings.
+- **Fewer repeats:** each topic avoids its last 10 problems. Shapes has 12 shapes (8 in Kindergarten).
 
 ## Grades
 
